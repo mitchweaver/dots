@@ -22,6 +22,7 @@ sudo dnf install -y \
     dosbox \
     docker \
     docker-compose \
+    dstat \
     exa \
     figlet \
     firefox \
