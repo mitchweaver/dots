@@ -98,7 +98,7 @@ rpm-ostree install \
     oksh ranger htop fail2ban NetworkManager-tui ffmpegthumbnailer libavcodec-freeworld \
     powertop docker-cli docker-compose lm_sensors tlp lz4 pigz \
     papirus-icon-theme reversal-icon-theme materia-kde google-roboto-mono-fonts \
-    nmap netcat
+    nmap netcat gparted
 ```
 
 ## kernel arguments
@@ -133,9 +133,6 @@ rpm-ostree kargs \
 
 ## other programs
 ```
-# librewolf
-curl -fsSL -o /etc/yum.repos.d/librewolf.repo https://repo.librewolf.net/librewolf.repo
-
 # mullvad
 curl -fsSL -o /etc/yum.repos.d/mullvad.repo https://repository.mullvad.net/rpm/stable/mullvad.repo
 
@@ -153,7 +150,11 @@ gpgcheck=1
 enabled=1
 EOF
 
-rpm-ostree install megasync mullvad-vpn librewolf
+rpm-ostree install megasync mullvad-vpn
+
+###### librewolf if not using flatpak
+################## curl -fsSL -o /etc/yum.repos.d/librewolf.repo https://repo.librewolf.net/librewolf.repo
+################## rpm-ostree install librewolf
 ```
 
 # systemd services

@@ -108,7 +108,7 @@ else
     done
 fi
 
-for i in librewolf librewolf-bin firefox firefox-bin chromium chromium-bin ; do
+for i in brws librewolf librewolf-bin firefox firefox-bin chromium chromium-bin ; do
     if command -v $i >/dev/null ; then
         export BROWSER=$i
         break

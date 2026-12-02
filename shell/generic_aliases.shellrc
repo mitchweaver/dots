@@ -68,7 +68,7 @@ alias {pg,pgl}='pgrep -fl'
 alias {match,include,i,inc}=grep
 alias {ex,exc,exce,except}='grep -v'
 
-alias {w,whihc,whic}=which
+alias {whihc,whic}=which
 
 alias ga='grep -i -A 6'
 alias gb='grep -i -B 6'
