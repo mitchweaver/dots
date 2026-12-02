@@ -57,7 +57,9 @@ for app in \
     org.fedoraproject.MediaWriter \
     io.github.focustimerhq.FocusTimer \
     org.kde.kolourpaint \
-    org.kde.drawy
+    org.kde.drawy \
+    io.gitlab.librewolf-community \
+    org.jellyfin.JellyfinDesktop
 do
     if flatpak list | grep -i "$app" >/dev/null ; then
         >&2 printf '[*] %s already installed... skipping...\n' "$app"
@@ -99,16 +101,16 @@ fi
 # ========================================================================
 # stuff not on flathub
 # ========================================================================
-if curl -s https://api.github.com/repos/alichtman/deadbolt/releases/latest | \
-    grep -iE "https?://.*.deadbolt.*.x86_64.flatpak" | \
-    sed -e 's/.*. "//' -e 's/".*//' | \
-    xargs wget -O /tmp/deadbolt.flatpak
-then
-    if flatpak list | grep org.alichtman.deadbolt >/dev/null ; then
-        sudo flatpak uninstall -y org.alichtman.deadbolt
-    fi
-    sudo flatpak install -y /tmp/deadbolt.flatpak
-fi
+# if curl -s https://api.github.com/repos/alichtman/deadbolt/releases/latest | \
+#     grep -iE "https?://.*.deadbolt.*.x86_64.flatpak" | \
+#     sed -e 's/.*. "//' -e 's/".*//' | \
+#     xargs wget -O /tmp/deadbolt.flatpak
+# then
+#     if flatpak list | grep org.alichtman.deadbolt >/dev/null ; then
+#         sudo flatpak uninstall -y org.alichtman.deadbolt
+#     fi
+#     sudo flatpak install -y /tmp/deadbolt.flatpak
+# fi
 
 # ========================================================================
 # DEFAULT DENY SECURITY
@@ -189,9 +191,11 @@ for app in \
     org.shotcut.Shotcut \
     com.obsproject.Studio \
     org.darktable.Darktable \
+    com.discordapp.Discord \
     io.mpv.Mpv \
     io.github.celluloid_player.Celluloid \
-    com.discordapp.Discord
+    com.interversehq.qView \
+    org.jellyfin.JellyfinDesktop
 do
     sudo flatpak override --socket=x11 --device=all "$app"
 done

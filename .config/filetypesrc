@@ -28,3 +28,4 @@ embed-text/markdown=false
 embed-text/plain=false
 embed-text/x-cmake=false
 embed-text/x-shellscript=false
+embed-video/mp4=false

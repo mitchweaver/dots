@@ -33,6 +33,14 @@ fp() {
             # list which flatpak apps were manually installed (ie not from distro default)
             flatpak list --app --columns=name,application,origin,installation
             ;;
+        u|-u|*update)
+            shift
+            if [ "$1" ] ; then
+                sudo flatpak update "$@"
+            else
+                sudo flatpak update
+            fi
+            ;;
         s|-s|*search)
             shift
             flatpak search "$@"
