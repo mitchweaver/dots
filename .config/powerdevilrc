@@ -12,6 +12,7 @@ AutoSuspendIdleTimeoutSec=1800
 [Battery][Display]
 DimDisplayIdleTimeoutSec=300
 TurnOffDisplayIdleTimeoutSec=600
+TurnOffDisplayIdleTimeoutWhenLockedSec=20
 
 [Battery][Keyboard]
 UseProfileSpecificKeyboardBrightness=true
