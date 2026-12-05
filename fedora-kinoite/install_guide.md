@@ -102,7 +102,6 @@ rpm-ostree install \
 ```
 
 ## kernel arguments
-
 ```
 rpm-ostree kargs \
     --append-if-missing=net.ifnames=0 \
@@ -129,16 +128,19 @@ rpm-ostree kargs \
     --append-if-missing=sysctl.fs.suid_dumpable=0 \
     --append-if-missing=proc_mem.force_override=ptrace \
     --append-if-missing=module_blacklist="uvcvideo,intel_ipu6,intel_ipu6_isys,tipc,rds,sctp,n_hdlc,ax25,netrom,rose,x25,appletalk,psnap,p8022,p8023,atm,af_802154,cramfs,freevxfs,jffs2,hfs,hfsplus,gfs2,ksmbd,vivid,can,firewire_core"
+
+# IF SURFACE
+# see common problems: https://github.com/linux-surface/linux-surface/wiki
+rpm-ostree kargs \
+    --append-if-missing=pci=hpiosize=0 \
+    --append-if-missing=acpi_osi="\"Windows 2022\""
 ```
 
 ## other programs
 ```
 # mullvad
 curl -fsSL -o /etc/yum.repos.d/mullvad.repo https://repository.mullvad.net/rpm/stable/mullvad.repo
-
-################ tailscale
-################ostree remote add tailscale https://pkgs.tailscale.com/stable/fedora/tailscale.repo
-################rpm-ostree install tailscale
+rpm-ostree install mullvad-vpn
 
 # mega.nz
 cat > /etc/yum.repos.d/megasync.repo <<EOF
@@ -150,7 +152,11 @@ gpgcheck=1
 enabled=1
 EOF
 
-rpm-ostree install megasync mullvad-vpn
+rpm-ostree install megasync
+
+################ tailscale
+################ostree remote add tailscale https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+################rpm-ostree install tailscale
 
 ###### librewolf if not using flatpak
 ################## curl -fsSL -o /etc/yum.repos.d/librewolf.repo https://repo.librewolf.net/librewolf.repo
@@ -199,7 +205,8 @@ sudo systemctl enable --now fail2ban
 sudo systemctl enable --now tlp
 sudo systemctl enable --now tlp-pd.service
 sudo systemctl enable --now docker
-sudo systemctl enable --now mullvad-daemon
+
+### sudo systemctl enable --now mullvad-daemon
 ```
 
 ## disable wake on lan

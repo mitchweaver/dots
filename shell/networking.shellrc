@@ -80,3 +80,10 @@ alias wg-up='wg-quick up wg0.conf'
 alias wg-down='wg-quick down wg0.conf'
 alias wg-import='nmcli connection import type wireguard file'
 
+# ========================================================================
+# captive portal BS because of HSTS
+# ========================================================================
+captive_portal() {
+    curl -Lv http://fedoraproject.org/static/hotspot.txt | urls
+}
+

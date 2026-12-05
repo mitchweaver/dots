@@ -16,6 +16,7 @@ gud() { command gud "$@" ; cd . ; }
 
 # editor wrapper
 v() {
+    VIM_SCRATCHPAD="$HOME/cloud/files/notes/vim_scratchpad.md"
     if [ "$1" ] && [ -d "$1" ] ; then
         >&2 printf 'Error: %s is a directory.\n' "${1%/}"
         return 1
@@ -30,7 +31,7 @@ v() {
         esac
     # if not provided a file to open, open scratchpad
     elif [ -z "$1" ] ; then
-        set ~/cloud/files/scratchpad.md
+        set "$VIM_SCRATCHPAD"
     fi
 
     ${EDITOR:-vi} -n -- "$@"
