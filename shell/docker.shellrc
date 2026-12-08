@@ -82,3 +82,5 @@ DOCKER_NUKE() {
     fi
 }
 
+alias dtop='sudo docker stats'
+

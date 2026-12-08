@@ -207,6 +207,7 @@ kittyfonts() { kitty +list-fonts --psnames | g "$*" ; }
 sensors(){
     watch -n 1 "command sensors | grep 'Core ' 2>/dev/null | grep -vE '(E|e)rror' | sed 's/(.*//'"
 }
+alias temp=sensors
 
 alias fix-spotify='rm -r ~/.var/app/com.spotify.Client/cache'
 
