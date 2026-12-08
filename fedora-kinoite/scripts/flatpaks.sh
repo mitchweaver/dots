@@ -32,7 +32,6 @@ fi
 
 for app in \
     com.bitwarden.desktop \
-    com.discordapp.Discord \
     com.getmailspring.Mailspring \
     com.github.tchx84.Flatseal \
     com.interversehq.qView \
@@ -59,7 +58,8 @@ for app in \
     org.kde.kolourpaint \
     org.kde.drawy \
     io.gitlab.librewolf-community \
-    org.jellyfin.JellyfinDesktop
+    org.jellyfin.JellyfinDesktop \
+    com.tutanota.Tutanota
 do
     if flatpak list | grep -i "$app" >/dev/null ; then
         >&2 printf '[*] %s already installed... skipping...\n' "$app"
@@ -92,11 +92,9 @@ else
 fi
 
 # ========================================================================
-######flatpak install -y flathub md.obsidian.Obsidian
 ######flatpak install flathub net.ankiweb.Anki
 ######flatpak install flathub com.github.wwmm.easyeffects
 # ========================================================================
-
 
 # ========================================================================
 # stuff not on flathub
@@ -191,7 +189,6 @@ for app in \
     org.shotcut.Shotcut \
     com.obsproject.Studio \
     org.darktable.Darktable \
-    com.discordapp.Discord \
     io.mpv.Mpv \
     io.github.celluloid_player.Celluloid \
     com.interversehq.qView \
@@ -199,6 +196,9 @@ for app in \
 do
     sudo flatpak override --socket=x11 --device=all "$app"
 done
+
+# secrets
+flatpak override --user --talk-name=org.freedesktop.secrets com.tutanota.Tutanota
 
 # idk why is needed? debug later
 sudo flatpak override --socket=x11 io.github.dweymouth.supersonic

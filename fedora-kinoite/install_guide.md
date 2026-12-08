@@ -154,9 +154,9 @@ EOF
 
 rpm-ostree install megasync
 
-################ tailscale
-################ostree remote add tailscale https://pkgs.tailscale.com/stable/fedora/tailscale.repo
-################rpm-ostree install tailscale
+####### tailscale
+###### ostree remote add tailscale https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+###### rpm-ostree install tailscale
 
 ###### librewolf if not using flatpak
 ################## curl -fsSL -o /etc/yum.repos.d/librewolf.repo https://repo.librewolf.net/librewolf.repo

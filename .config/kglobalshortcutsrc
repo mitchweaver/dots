@@ -85,7 +85,7 @@ Switch to Desktop 25=none,none,Switch to Desktop 25
 Switch to Desktop 3=Alt+3,Ctrl+F3\tMeta+F3,Switch to Desktop 3
 Switch to Desktop 4=Alt+4,Ctrl+F4\tMeta+F4,Switch to Desktop 4
 Switch to Desktop 5=Alt+5,none,Switch to Desktop 5
-Switch to Desktop 6=Alt+6,none,Switch to Desktop 6
+Switch to Desktop 6=Alt+6\tAlt+Backspace,none,Switch to Desktop 6
 Switch to Desktop 7=none,none,Switch to Desktop 7
 Switch to Desktop 8=none,none,Switch to Desktop 8
 Switch to Desktop 9=none,none,Switch to Desktop 9
@@ -182,7 +182,7 @@ Window to Desktop 25=none,none,Window to Desktop 25
 Window to Desktop 3=Alt+#,none,Window to Desktop 3
 Window to Desktop 4=Alt+$,none,Window to Desktop 4
 Window to Desktop 5=Alt+%,none,Window to Desktop 5
-Window to Desktop 6=Alt+^,none,Window to Desktop 6
+Window to Desktop 6=Alt+^\tAlt+Shift+Backspace,none,Window to Desktop 6
 Window to Desktop 7=none,none,Window to Desktop 7
 Window to Desktop 8=none,none,Window to Desktop 8
 Window to Desktop 9=none,none,Window to Desktop 9
@@ -205,33 +205,33 @@ view_zoom_in=Meta++\tMeta+=,Meta++\tMeta+=,Zoom In
 view_zoom_out=Meta+-,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
-Cycle Overview=Cycle Overview Opposite
-Increase Opacity=Decrease Opacity
-MoveZoomDown=MoveZoomUp
-MoveZoomRight=MoveZoomLeft
+Cycle Overview Opposite=Cycle Overview
+Decrease Opacity=Increase Opacity
+MoveZoomLeft=MoveZoomRight
+MoveZoomUp=MoveZoomDown
 Switch One Desktop Up=Switch One Desktop Down
-Switch One Desktop to the Left=Switch One Desktop to the Right
+Switch One Desktop to the Right=Switch One Desktop to the Left
 Switch Window Down=Switch Window Up
 Switch Window Right=Switch Window Left
-Switch to Next Desktop=Switch to Previous Desktop
-Switch to Next Screen=Switch to Previous Screen
+Switch to Previous Desktop=Switch to Next Desktop
+Switch to Previous Screen=Switch to Next Screen
 Switch to Screen Above=Switch to Screen Below
 Switch to Screen to the Right=Switch to Screen to the Left
 Walk Through Windows (Reverse)=Walk Through Windows
 Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
-Walk Through Windows of Current Application=Walk Through Windows of Current Application (Reverse)
-Walk Through Windows of Current Application Alternative (Reverse)=Walk Through Windows of Current Application Alternative
-Window Grow Horizontal=Window Shrink Horizontal
+Walk Through Windows of Current Application (Reverse)=Walk Through Windows of Current Application
+Walk Through Windows of Current Application Alternative=Walk Through Windows of Current Application Alternative (Reverse)
 Window Grow Vertical=Window Shrink Vertical
 Window Lower=Window Raise
-Window One Desktop Down=Window One Desktop Up
-Window One Desktop to the Right=Window One Desktop to the Left
-Window One Screen Up=Window One Screen Down
+Window One Desktop Up=Window One Desktop Down
+Window One Desktop to the Left=Window One Desktop to the Right
+Window One Screen Down=Window One Screen Up
 Window One Screen to the Left=Window One Screen to the Right
 Window Pack Down=Window Pack Up
 Window Pack Right=Window Pack Left
-Window to Next Desktop=Window to Previous Desktop
-Window to Previous Screen=Window to Next Screen
+Window Shrink Horizontal=Window Grow Horizontal
+Window to Next Screen=Window to Previous Screen
+Window to Previous Desktop=Window to Next Desktop
 view_zoom_in=view_zoom_out
 
 [mediacontrol]
@@ -271,16 +271,16 @@ _k_friendly_name=plasmashell
 activate application launcher=Meta\tAlt+F1,Meta\tAlt+F1,Activate Application Launcher
 activate next task manager entry=Meta+Ctrl+PgDown,Meta+Ctrl+PgDown,Activate Next Task Manager Entry
 activate previous task manager entry=Meta+Ctrl+PgUp,Meta+Ctrl+PgUp,Activate Previous Task Manager Entry
-activate task manager entry 1=Meta+1,Meta+1,Activate Task Manager Entry 1
+activate task manager entry 1=none,Meta+1,Activate Task Manager Entry 1
 activate task manager entry 10=none,none,Activate Task Manager Entry 10
-activate task manager entry 2=Meta+2,Meta+2,Activate Task Manager Entry 2
-activate task manager entry 3=Meta+3,Meta+3,Activate Task Manager Entry 3
-activate task manager entry 4=Meta+4,Meta+4,Activate Task Manager Entry 4
-activate task manager entry 5=Meta+5,Meta+5,Activate Task Manager Entry 5
-activate task manager entry 6=Meta+6,Meta+6,Activate Task Manager Entry 6
-activate task manager entry 7=Meta+7,Meta+7,Activate Task Manager Entry 7
-activate task manager entry 8=Meta+8,Meta+8,Activate Task Manager Entry 8
-activate task manager entry 9=Meta+9,Meta+9,Activate Task Manager Entry 9
+activate task manager entry 2=none,Meta+2,Activate Task Manager Entry 2
+activate task manager entry 3=none,Meta+3,Activate Task Manager Entry 3
+activate task manager entry 4=none,Meta+4,Activate Task Manager Entry 4
+activate task manager entry 5=none,Meta+5,Activate Task Manager Entry 5
+activate task manager entry 6=none,Meta+6,Activate Task Manager Entry 6
+activate task manager entry 7=none,Meta+7,Activate Task Manager Entry 7
+activate task manager entry 8=none,Meta+8,Activate Task Manager Entry 8
+activate task manager entry 9=none,Meta+9,Activate Task Manager Entry 9
 activate widget 37=none,none,Activate Application Launcher Widget
 activate widget 4=none,none,Activate Pager Widget
 clear history=none,none,Clear Notification History
@@ -305,6 +305,9 @@ toggle do not disturb=none,none,Toggle do not disturb
 
 [services][firefox.desktop]
 _launch=Alt+W
+
+[services][kitty.desktop]
+_launch=Alt+Shift+Return
 
 [services][librewolf.desktop]
 _launch=Alt+W
