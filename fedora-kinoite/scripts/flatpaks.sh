@@ -37,7 +37,6 @@ for app in \
     com.interversehq.qView \
     com.obsproject.Studio \
     com.rustdesk.RustDesk \
-    com.super_productivity.SuperProductivity \
     com.tradingview.tradingview \
     io.github.dweymouth.supersonic \
     io.github.pwr_solaar.solaar \
@@ -59,7 +58,8 @@ for app in \
     org.kde.drawy \
     io.gitlab.librewolf-community \
     org.jellyfin.JellyfinDesktop \
-    com.tutanota.Tutanota
+    com.tutanota.Tutanota \
+    io.freetubeapp.FreeTube
 do
     if flatpak list | grep -i "$app" >/dev/null ; then
         >&2 printf '[*] %s already installed... skipping...\n' "$app"
@@ -114,19 +114,30 @@ fi
 # DEFAULT DENY SECURITY
 # ========================================================================
 # blocks "flatpak-spawn --host" (arbitrary command execution)
-sudo flatpak override --no-talk-name=org.freedesktop.Flatpak
+sudo flatpak override        --no-talk-name=org.freedesktop.Flatpak
+     flatpak override --user --no-talk-name=org.freedesktop.Flatpak
 
 # deny all x11/xwayland -- KDE plasma is fully wayland now
 # any apps still using xwayland grant specifically
-sudo flatpak override --nosocket=x11 --socket=fallback-x11
-sudo flatpak override --nodevice=all
+sudo flatpak override        --nosocket=x11 --socket=fallback-x11
+     flatpak override --user --nosocket=x11 --socket=fallback-x11
+
+# deny all devices, then specifically add dri for gpu accel
+sudo flatpak override        --nodevice=all
+     flatpak override --user --nodevice=all
+
+sudo flatpak override        --device=dri
+     flatpak override --user --device=dri
 
 # deny filesystem -- use portals / file chooser instead
-sudo flatpak override --nofilesystem=host --nofilesystem=host-os --nofilesystem=host-etc --nofilesystem=home
+sudo flatpak override        --nofilesystem=host --nofilesystem=host-os --nofilesystem=host-etc --nofilesystem=home
+     flatpak override --user --nofilesystem=host --nofilesystem=host-os --nofilesystem=host-etc --nofilesystem=home
 
 # credentials
-sudo flatpak override --nosocket=ssh-auth --nosocket=gpg-agent --nosocket=pcsc
-sudo flatpak override --no-talk-name=org.freedesktop.secrets
+sudo flatpak override        --nosocket=ssh-auth --nosocket=gpg-agent --nosocket=pcsc
+     flatpak override --user --nosocket=ssh-auth --nosocket=gpg-agent --nosocket=pcsc
+sudo flatpak override        --no-talk-name=org.freedesktop.secrets
+     flatpak override --user --no-talk-name=org.freedesktop.secrets
 
 # ========================================================================
 # OVERRIDES
@@ -143,6 +154,14 @@ do
         --filesystem=xdg-pictures:ro \
         --filesystem=xdg-download:ro \
         --filesystem=~/tmp "$app"
+
+    flatpak override --user \
+        --filesystem=xdg-desktop:ro \
+        --filesystem=xdg-videos:ro \
+        --filesystem=xdg-pictures:ro \
+        --filesystem=xdg-download:ro \
+        --filesystem=~/tmp "$app"
+
 done
 
 # ~/images ~/videos ~/downloads ~/desktop ~/tmp --- READ-WRITE
@@ -150,6 +169,13 @@ for app in \
     org.darktable.Darktable
 do
     sudo flatpak override \
+        --filesystem=xdg-desktop:rw \
+        --filesystem=xdg-videos:rw \
+        --filesystem=xdg-pictures:rw \
+        --filesystem=xdg-download:rw \
+        --filesystem=~/tmp:rw "$app"
+
+    flatpak override --user \
         --filesystem=xdg-desktop:rw \
         --filesystem=xdg-videos:rw \
         --filesystem=xdg-pictures:rw \
@@ -169,6 +195,14 @@ do
         --filesystem=xdg-pictures:rw \
         --filesystem=xdg-download:rw \
         --filesystem=~/tmp:rw "$app"
+
+    flatpak override --user \
+        --filesystem=~/obs_output:rw \
+        --filesystem=xdg-videos:rw \
+        --filesystem=xdg-music:rw \
+        --filesystem=xdg-pictures:rw \
+        --filesystem=xdg-download:rw \
+        --filesystem=~/tmp:rw "$app"
 done
 
 # ~/files ~/src ~/downloads ~/tmp --- READ-WRITE
@@ -181,28 +215,40 @@ do
         --filesystem=xdg-documents:rw \
         --filesystem=xdg-download:rw \
         --filesystem=~/tmp:rw "$app"
+
+    flatpak override --user \
+        --filesystem=~/src:rw \
+        --filesystem=xdg-documents:rw \
+        --filesystem=xdg-download:rw \
+        --filesystem=~/tmp:rw "$app"
 done
 
-# devices overrides --- needed for nvidia NVENC/CUDA
+# x11
 for app in \
-    com.valvesoftware.Steam \
-    org.shotcut.Shotcut \
-    com.obsproject.Studio \
-    org.darktable.Darktable \
-    io.mpv.Mpv \
-    io.github.celluloid_player.Celluloid \
-    com.interversehq.qView \
-    org.jellyfin.JellyfinDesktop
+    com.valvesoftware.Steam
 do
-    sudo flatpak override --socket=x11 --device=all "$app"
+    sudo flatpak override        --socket=x11 "$app"
+         flatpak override --user --socket=x11 "$app"
 done
 
 # secrets
-flatpak override --user --talk-name=org.freedesktop.secrets com.tutanota.Tutanota
+sudo flatpak override        --talk-name=org.freedesktop.secrets com.tutanota.Tutanota
+     flatpak override --user --talk-name=org.freedesktop.secrets com.tutanota.Tutanota
 
 # idk why is needed? debug later
-sudo flatpak override --socket=x11 io.github.dweymouth.supersonic
+sudo flatpak override        --socket=x11 io.github.dweymouth.supersonic
+     flatpak override --user --socket=x11 io.github.dweymouth.supersonic
 
 # ~/downloads
-sudo flatpak override --filesystem=xdg-download:ro org.gnome.Boxes
+sudo flatpak override        --filesystem=xdg-download:ro org.gnome.Boxes
+     flatpak override --user --filesystem=xdg-download:ro org.gnome.Boxes
+
+# explicitly disable network
+for app in \
+    org.kde.okular \
+    org.libreoffice.LibreOffice
+do
+    sudo flatpak override        --unshare=network --unshare=ipc "$app"
+         flatpak override --user --unshare=network --unshare=ipc "$app"
+done
 

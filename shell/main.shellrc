@@ -119,6 +119,7 @@ if [ -d "$SHELLRC_DIR" ] ; then
         history \
         movement \
         networking \
+        security \
         options \
         wasteland
     do

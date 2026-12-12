@@ -98,7 +98,7 @@ rpm-ostree install \
     oksh ranger htop fail2ban NetworkManager-tui ffmpegthumbnailer libavcodec-freeworld \
     powertop docker-cli docker-compose lm_sensors tlp lz4 pigz \
     papirus-icon-theme reversal-icon-theme materia-kde google-roboto-mono-fonts \
-    nmap netcat gparted eza bat
+    nmap netcat tor gparted eza bat
 ```
 
 ## kernel arguments

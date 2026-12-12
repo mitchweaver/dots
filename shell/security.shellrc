@@ -1,0 +1,4 @@
+#!/usr/bin/env oksh
+
+alias clamscan='sudo /usr/bin/clamscan -roz --remove=no'
+

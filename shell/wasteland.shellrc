@@ -71,7 +71,7 @@ alias res='ffprobe -v error -select_streams v:0 -show_entries stream=width,heigh
 
 alias youtube-dl='yt-dlp'
 ytdl() {
-    youtube-dl --no-playlist -c -R 50 --geo-bypass --prefer-ffmpeg -o '%(title)s.%(ext)s' "$@"
+    youtube-dl --no-playlist -c -R 50 --geo-bypass -o '%(title)s.%(ext)s' "$@"
 }
 
 # removes audio from a video clip
