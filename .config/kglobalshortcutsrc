@@ -205,33 +205,33 @@ view_zoom_in=Meta++\tMeta+=,Meta++\tMeta+=,Zoom In
 view_zoom_out=Meta+-,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
-Cycle Overview Opposite=Cycle Overview
+Cycle Overview=Cycle Overview Opposite
 Decrease Opacity=Increase Opacity
-MoveZoomLeft=MoveZoomRight
+MoveZoomRight=MoveZoomLeft
 MoveZoomUp=MoveZoomDown
 Switch One Desktop Up=Switch One Desktop Down
 Switch One Desktop to the Right=Switch One Desktop to the Left
-Switch Window Down=Switch Window Up
 Switch Window Right=Switch Window Left
-Switch to Previous Desktop=Switch to Next Desktop
-Switch to Previous Screen=Switch to Next Screen
+Switch Window Up=Switch Window Down
+Switch to Next Desktop=Switch to Previous Desktop
+Switch to Next Screen=Switch to Previous Screen
 Switch to Screen Above=Switch to Screen Below
-Switch to Screen to the Right=Switch to Screen to the Left
-Walk Through Windows (Reverse)=Walk Through Windows
-Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
+Switch to Screen to the Left=Switch to Screen to the Right
+Walk Through Windows=Walk Through Windows (Reverse)
+Walk Through Windows Alternative=Walk Through Windows Alternative (Reverse)
 Walk Through Windows of Current Application (Reverse)=Walk Through Windows of Current Application
 Walk Through Windows of Current Application Alternative=Walk Through Windows of Current Application Alternative (Reverse)
+Window Grow Horizontal=Window Shrink Horizontal
 Window Grow Vertical=Window Shrink Vertical
-Window Lower=Window Raise
-Window One Desktop Up=Window One Desktop Down
-Window One Desktop to the Left=Window One Desktop to the Right
+Window One Desktop Down=Window One Desktop Up
+Window One Desktop to the Right=Window One Desktop to the Left
 Window One Screen Down=Window One Screen Up
-Window One Screen to the Left=Window One Screen to the Right
-Window Pack Down=Window Pack Up
+Window One Screen to the Right=Window One Screen to the Left
 Window Pack Right=Window Pack Left
-Window Shrink Horizontal=Window Grow Horizontal
-Window to Next Screen=Window to Previous Screen
-Window to Previous Desktop=Window to Next Desktop
+Window Pack Up=Window Pack Down
+Window Raise=Window Lower
+Window to Next Desktop=Window to Previous Desktop
+Window to Previous Screen=Window to Next Screen
 view_zoom_in=view_zoom_out
 
 [mediacontrol]

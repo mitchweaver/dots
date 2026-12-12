@@ -15,8 +15,10 @@ _ps1_print_host() {
     else
         # if we're not in distrobox, print either host distro or hostname depending on setting
         if [ "$PS1_PRINT_HOST_DISTRO_IF_NOT_DISTROBOX" = true ] ; then
-            if command -v rpm-ostree >/dev/null || command -v dnf >/dev/null ; then
-                printf '%s' "\[\e[1;34m\]fedora"
+            if [ -f /etc/THIS_IS_MY_MACHINE ] ; then
+                if command -v rpm-ostree >/dev/null || command -v dnf >/dev/null ; then
+                    printf '%s' "\[\e[1;34m\]fedora"
+                fi
             else
                 # fix later
                 printf '%s' "\[\e[1;34m\]$(hostname -s)"

@@ -1,5 +1,6 @@
 [user]
-	name = mitch
+	name = m
+	email = email@email.email
 [pull]
 	rebase = false
 [filter "lfs"]

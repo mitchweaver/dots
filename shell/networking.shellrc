@@ -70,7 +70,36 @@ if command -v torsocks >/dev/null ; then
     alias torsocks='torsocks -i'
     alias torshell='torsocks -i --shell'
     alias torcheck='curl -x socks5h://localhost:9050 -s https://check.torproject.org | lynx -dump -stdin'
-    alias torget='torsocks -i wget'
+    torget() {
+        if [ "$2" ] ; then
+            torsocks -i wget "$1" -O "$2"
+            dl_file="$2"
+        elif [ "$1" ] ; then
+            torsocks -i wget "$1"
+            dl_file="${1##*/}"
+        fi
+        case "${dl_file##*.}" in
+            png)
+                png2jpg "$dl_file"
+                exifstrip "${dl_file%.png}".jpg
+                jpg-strip "${dl_file%.png}".jpg
+                ;;
+            webp)
+                png2jpg "$dl_file"
+                jpg-strip "${dl_file%.webp}".jpg
+                exifstrip "${dl_file%.webp}".jpg
+                ;;
+            jpg)
+                jpg-strip "$dl_file"
+                exifstrip "$dl_file"
+                ;;
+            *)
+                exifstrip "$dl_file"
+        esac
+    }
+    tor-ytdl() {
+        torsocks -i youtube-dl --no-playlist -c -R 50 --geo-bypass -o '%(title)s.%(ext)s' "$*"
+    }
 fi
 
 # ========================================================================
