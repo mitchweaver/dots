@@ -1,33 +1,11 @@
-[ColorEffects:Disabled]
-ChangeSelectionColor=
-Color=112,111,110
-ColorAmount=0
-ColorEffect=0
-ContrastAmount=0.65
-ContrastEffect=1
-Enable=
-IntensityAmount=0.1
-IntensityEffect=0
-
-[ColorEffects:Inactive]
-ChangeSelectionColor=false
-Color=112,111,110
-ColorAmount=0.025
-ColorEffect=2
-ContrastAmount=0.1
-ContrastEffect=2
-Enable=true
-IntensityAmount=0
-IntensityEffect=0
-
 [Colors:Button]
-BackgroundAlternate=62,62,62
+BackgroundAlternate=130,111,61
 BackgroundNormal=62,62,62
-DecorationFocus=170,170,170
-DecorationHover=150,150,150
-ForegroundActive=255,128,224
+DecorationFocus=160,133,62
+DecorationHover=160,133,62
+ForegroundActive=160,133,62
 ForegroundInactive=160,160,160
-ForegroundLink=46,184,230
+ForegroundLink=243,202,94
 ForegroundNegative=240,1,1
 ForegroundNeutral=255,221,0
 ForegroundNormal=255,255,255
@@ -35,19 +13,19 @@ ForegroundPositive=128,255,128
 ForegroundVisited=255,102,102
 
 [Colors:Complementary]
-DecorationFocus[$d]
-DecorationHover[$d]
-ForegroundActive[$d]
-ForegroundLink[$d]
+DecorationFocus=160,133,62
+DecorationHover=160,133,62
+ForegroundActive=160,133,62
+ForegroundLink=160,133,62
 
 [Colors:Selection]
-BackgroundAlternate=65,111,161
-BackgroundNormal=65,111,161
-DecorationFocus=170,170,170
-DecorationHover=150,150,150
-ForegroundActive=255,128,224
-ForegroundInactive=160,160,160
-ForegroundLink=46,184,230
+BackgroundAlternate=124,105,55
+BackgroundNormal=124,105,55
+DecorationFocus=160,133,62
+DecorationHover=160,133,62
+ForegroundActive=160,133,62
+ForegroundInactive=255,255,255
+ForegroundLink=243,202,94
 ForegroundNegative=240,1,1
 ForegroundNeutral=255,221,0
 ForegroundNormal=255,255,255
@@ -57,11 +35,11 @@ ForegroundVisited=255,102,102
 [Colors:Tooltip]
 BackgroundAlternate=0,0,0
 BackgroundNormal=0,0,0
-DecorationFocus=170,170,170
-DecorationHover=150,150,150
-ForegroundActive=255,128,224
+DecorationFocus=160,133,62
+DecorationHover=160,133,62
+ForegroundActive=160,133,62
 ForegroundInactive=225,225,225
-ForegroundLink=46,184,230
+ForegroundLink=160,133,62
 ForegroundNegative=240,1,1
 ForegroundNeutral=255,221,0
 ForegroundNormal=255,255,255
@@ -71,11 +49,11 @@ ForegroundVisited=255,102,102
 [Colors:View]
 BackgroundAlternate=50,50,50
 BackgroundNormal=40,40,40
-DecorationFocus=170,170,170
-DecorationHover=150,150,150
-ForegroundActive=255,128,224
+DecorationFocus=160,133,62
+DecorationHover=160,133,62
+ForegroundActive=160,133,62
 ForegroundInactive=160,160,160
-ForegroundLink=46,184,230
+ForegroundLink=243,202,94
 ForegroundNegative=240,1,1
 ForegroundNeutral=255,221,0
 ForegroundNormal=255,255,255
@@ -85,11 +63,11 @@ ForegroundVisited=255,102,102
 [Colors:Window]
 BackgroundAlternate=49,49,49
 BackgroundNormal=62,62,62
-DecorationFocus=170,170,170
-DecorationHover=150,150,150
-ForegroundActive=255,128,224
+DecorationFocus=160,133,62
+DecorationHover=160,133,62
+ForegroundActive=160,133,62
 ForegroundInactive=160,160,160
-ForegroundLink=46,184,230
+ForegroundLink=243,202,94
 ForegroundNegative=240,1,1
 ForegroundNeutral=255,221,0
 ForegroundNormal=255,255,255
@@ -97,56 +75,4 @@ ForegroundPositive=128,255,128
 ForegroundVisited=255,102,102
 
 [General]
-AccentColor=0,0,0,0
-ColorScheme=KvSimplicityDark
-ColorSchemeHash=2df38854023e97bd8ee4c922f72978fd99d9fffd
-LastUsedCustomAccentColor=233,61,88
-TerminalApplication=kitty distrobox enter alpine -- /usr/bin/oksh
-TerminalService=kitty.desktop
-UseSystemBell=true
-accentColorFromWallpaper=true
-
-[Icons]
-Theme=Reversal-dark
-
-[KDE]
-AnimationDurationFactor=0.8
-DndBehavior=MoveIfSameDevice
-LookAndFeelPackage=org.kde.breezedark.desktop
-ShowDeleteCommand=false
-SingleClick=false
-contrast=0
-frameContrast=0.2
-widgetStyle=Fusion
-
-[KFileDialog Settings]
-Allow Expansion=false
-Automatically select filename extension=true
-Breadcrumb Navigation=false
-Decoration position=2
-Show Full Path=false
-Show Inline Previews=true
-Show Preview=false
-Show Speedbar=true
-Show hidden files=false
-Sort by=Name
-Sort directories first=true
-Sort hidden files last=false
-Sort reversed=true
-Speedbar Width=140
-View Style=DetailTree
-
-[PreviewSettings]
-EnableRemoteFolderThumbnail=false
-MaximumRemoteSize=57671680
-
-[Sounds]
-Theme=freedesktop
-
-[WM]
-activeBackground=62,62,62
-activeBlend=62,62,62
-activeForeground=255,255,255
-inactiveBackground=62,62,62
-inactiveBlend=62,62,62
-inactiveForeground=150,150,150
+AccentColor=160,133,62

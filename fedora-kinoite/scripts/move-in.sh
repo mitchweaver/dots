@@ -57,7 +57,7 @@ done
 # ========================================================================
 for file in \
     kded5rc dolphinrc discoverrc plasma-workspace xsettingsd filetypesrc \
-    kded_device_automounterrc kdeglobals kglobalshortcutsrc kiorc \
+    kded_device_automounterrc kglobalshortcutsrc kiorc \
     klipperrc kmenueditrc ksplashrc kservicemenurc ktimezonedrc \
     ktrashrc kuserfeedbackrc plasma-localerc powerdevilrc \
     powermanagementprofilesrc baloofilerc user-dirs.dirs user-dirs.locale
