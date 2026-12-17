@@ -205,8 +205,8 @@ sudo systemctl enable --now fail2ban
 sudo systemctl enable --now tlp
 sudo systemctl enable --now tlp-pd.service
 sudo systemctl enable --now docker
-
-### sudo systemctl enable --now mullvad-daemon
+sudo systemctl enable --now tor
+sudo systemctl enable --now mullvad-daemon
 ```
 
 ## disable wake on lan
