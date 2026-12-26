@@ -32,12 +32,10 @@ fi
 
 for app in \
     com.bitwarden.desktop \
-    com.getmailspring.Mailspring \
     com.github.tchx84.Flatseal \
     com.interversehq.qView \
     com.obsproject.Studio \
     com.rustdesk.RustDesk \
-    com.tradingview.tradingview \
     io.github.dweymouth.supersonic \
     io.github.pwr_solaar.solaar \
     io.github.ungoogled_software.ungoogled_chromium \
@@ -251,4 +249,7 @@ do
     sudo flatpak override        --unshare=network --unshare=ipc "$app"
          flatpak override --user --unshare=network --unshare=ipc "$app"
 done
+
+# com.getmailspring.Mailspring
+
 
